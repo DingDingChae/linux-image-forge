@@ -2,9 +2,9 @@
 
 Linux Image Forge turns declarative recipes into repeatable Linux image artifacts.
 
-## Day Teet Hui
+## Documentation Site
 
-The Material Design 3 landing and documentation Day Teet Hui is published from [`site/`](site/) and deployed by [`.github/workflows/pages.yml`](.github/workflows/pages.yml). Open the local preview at `site/index.html`, browse bundled articles at `site/docs.html`, and customize the shell at `site/settings.html`.
+The Material Design 3 landing page and documentation site is published from [`site/`](site/) and deployed by [`.github/workflows/pages.yml`](.github/workflows/pages.yml). Open the local preview at `site/index.html`, browse bundled articles at `site/docs.html`, and customize the shell at `site/settings.html`.
 
 The static surface is honest about placeholders: download links and real built-artifact captures remain placeholders until a verified release and capture set exist.
 

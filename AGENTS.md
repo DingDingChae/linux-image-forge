@@ -4,7 +4,7 @@ This file mirrors the shared agent instructions for this repository. It is refre
 
 ## Key rules for this repository
 
-- Always pull the hui before starting work in any Git checkout.
+- Always pull the remote before starting work in any Git checkout.
 - Use `git` CLI for local operations and `gh` CLI for GitHub operations.
 - Commit author is Claude Fable 5 with the Co-Authored-By trailer.
 - Write bilingual English + Cantonese commit messages.
