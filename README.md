@@ -1,16 +1,22 @@
 # Linux Image Forge
 
-Build reproducible unattended Debian 12/13 and Ubuntu 24.04 cloud-init seed images for `amd64` or `arm64`, in BIOS, UEFI, or both modes. The builder emits a CIDATA ISO named `<distro>-<version>-<arch>-<bootmode>-<timestamp>.iso`; attach it to the matching installer or VM. No app, site, docs, or workflow files are part of this tool.
+Linux Image Forge turns declarative recipes into repeatable Linux image artifacts.
 
-## Usage
+## Day Teet Hui
 
-Validate a configuration, then build a seed image:
+The Material Design 3 landing and documentation Day Teet Hui is published from [`site/`](site/) and deployed by [`.github/workflows/pages.yml`](.github/workflows/pages.yml). Open the local preview at `site/index.html`, browse bundled articles at `site/docs.html`, and customize the shell at `site/settings.html`.
+
+The static surface is honest about placeholders: download links and real built-artifact captures remain placeholders until a verified release and capture set exist.
+
+## Image pipeline usage
+
+Validate a configuration, then build a cloud-init seed image:
 
 ```powershell
 pwsh -File scripts/validate-config.ps1 -Config configs/examples/minimal-server.json
 pwsh -File scripts/build-image.ps1 -Config configs/examples/minimal-server.json
 ```
 
-On Linux use `scripts/validate-config.sh` and `scripts/build-image.sh`. Add `--dry-run` to inspect naming and generated inputs without invoking `xorriso`. A real build requires `xorriso` (or `genisoimage`) on `PATH`; the ISO contains `user-data` and `meta-data`, while the installer/VM supplies the bootable disk. Configures partitioning through the selected installer, creates the requested user, enables SSH, installs packages, and applies hostname, timezone, and locale.
+On Linux use `scripts/validate-config.sh` and `scripts/build-image.sh`. Add `--dry-run` to inspect naming and generated inputs without invoking `xorriso`. A real build requires `xorriso` (or `genisoimage`) on `PATH`; the ISO contains `user-data` and `meta-data`, while the installer/VM supplies the bootable disk. Output names follow `<distro>-<version>-<arch>-<bootmode>-<timestamp>.iso`; `both` emits BIOS and UEFI variants. The complete JSON contract is in `configs/schema.json`, with examples for a minimal server, developer workstation, and kiosk.
 
-The complete JSON contract is in `configs/schema.json`; examples cover a minimal server, developer workstation, and kiosk. Tests run with `python -m pytest tests` and exercise JSON/schema parsing and rejection paths.
+Run `python -m pytest tests` for config parsing and schema rejection tests.
