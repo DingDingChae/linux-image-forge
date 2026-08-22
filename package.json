@@ -1,0 +1,34 @@
+{
+  "name": "linux-image-forge",
+  "version": "0.1.0",
+  "description": "Guided Debian and Ubuntu unattended image builder",
+  "main": "app/main.js",
+  "author": "Linux Image Forge",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.linuximageforge.desktop",
+    "productName": "Linux Image Forge",
+    "asar": true,
+    "icon": "assets/icon.ico",
+    "forceCodeSigning": false,
+    "win": {
+      "target": [{ "target": "squirrel", "arch": ["x64"] }],
+      "signAndEditExecutable": false,
+      "sign": null
+    },
+    "squirrelWindows": {
+      "artifactName": "LinuxImageForge-${version}-Setup.exe",
+      "iconUrl": "https://example.invalid/linux-image-forge/icon.ico",
+      "msi": false
+    }
+  }
+}

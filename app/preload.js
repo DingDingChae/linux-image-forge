@@ -1,0 +1,2 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('forge', { windowAction: action => ipcRenderer.invoke('window-action', action), generateImage: config => ipcRenderer.invoke('generate-image', config), saveHistory: config => ipcRenderer.invoke('save-history', config), saveFile: data => ipcRenderer.invoke('show-save', data), onProgress: callback => ipcRenderer.on('generation-progress', (_, value) => callback(value)) });
