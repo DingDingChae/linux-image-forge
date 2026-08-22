@@ -1,0 +1,7 @@
+{
+  "distribution": "debian", "version": "13", "architecture": "amd64", "bootMode": "bios",
+  "output": "dist", "storage": {"sizeGiB": 16},
+  "identity": {"hostname": "kiosk", "username": "kiosk", "sshAuthorizedKeys": []},
+  "localization": {"timezone": "UTC", "locale": "en_US.UTF-8"},
+  "packages": ["openssh-server", "sudo", "xorg", "openbox"], "network": {"ssh": true, "dhcp": true}
+}

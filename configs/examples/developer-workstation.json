@@ -1,0 +1,7 @@
+{
+  "distribution": "ubuntu", "version": "24.04", "architecture": "amd64", "bootMode": "uefi",
+  "output": "dist", "storage": {"sizeGiB": 32},
+  "identity": {"hostname": "ubuntu-dev", "username": "developer", "sshAuthorizedKeys": []},
+  "localization": {"timezone": "America/Toronto", "locale": "en_CA.UTF-8"},
+  "packages": ["openssh-server", "sudo", "git", "build-essential", "python3", "nodejs"], "network": {"ssh": true, "dhcp": true}
+}

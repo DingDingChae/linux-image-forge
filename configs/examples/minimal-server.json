@@ -1,0 +1,7 @@
+{
+  "distribution": "debian", "version": "12", "architecture": "amd64", "bootMode": "both",
+  "output": "dist", "storage": {"sizeGiB": 8},
+  "identity": {"hostname": "debian-server", "username": "admin", "sshAuthorizedKeys": []},
+  "localization": {"timezone": "UTC", "locale": "en_US.UTF-8"},
+  "packages": ["openssh-server", "sudo", "curl"], "network": {"ssh": true, "dhcp": true}
+}

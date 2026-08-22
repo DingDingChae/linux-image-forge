@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/linux-image-forge/config.schema.json",
+  "title": "Linux image forge configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["distribution", "version", "architecture", "bootMode", "output", "storage", "identity", "localization", "packages"],
+  "properties": {
+    "distribution": {"type": "string", "enum": ["debian", "ubuntu"]},
+    "version": {"type": "string", "enum": ["12", "13", "24.04"]},
+    "architecture": {"type": "string", "enum": ["amd64", "arm64"]},
+    "bootMode": {"type": "string", "enum": ["bios", "uefi", "both"]},
+    "output": {"type": "string", "minLength": 1},
+    "storage": {"type": "object", "additionalProperties": false, "required": ["sizeGiB"], "properties": {"sizeGiB": {"type": "integer", "minimum": 2}}},
+    "identity": {"type": "object", "additionalProperties": false, "required": ["hostname", "username"], "properties": {"hostname": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9.-]{0,62}$"}, "username": {"type": "string", "pattern": "^[a-z_][a-z0-9_-]{0,31}$"}, "passwordHash": {"type": "string"}, "sshAuthorizedKeys": {"type": "array", "items": {"type": "string"}}}},
+    "localization": {"type": "object", "additionalProperties": false, "required": ["timezone", "locale"], "properties": {"timezone": {"type": "string", "minLength": 1}, "locale": {"type": "string", "minLength": 2}}},
+    "packages": {"type": "array", "items": {"type": "string", "pattern": "^[a-zA-Z0-9.+-]+$"}},
+    "disk": {"type": "object", "additionalProperties": false, "properties": {"rootGiB": {"type": "integer", "minimum": 1}, "swapGiB": {"type": "integer", "minimum": 0}}},
+    "network": {"type": "object", "additionalProperties": false, "properties": {"ssh": {"type": "boolean"}, "dhcp": {"type": "boolean"}}}
+  }
+}
